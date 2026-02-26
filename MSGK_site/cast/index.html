@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャスト紹介 | おうちめすがき</title>
+
+<style>
+:root{
+  --bg:#fff6fb;
+  --card:#ffffff;
+  --text:#4b2c3a;
+  --muted:#9b6b82;
+  --accent:#ff7ab6;
+  --accent2:#ffd1e6;
+  --rule:#fff0f7;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;
+  color:var(--text);
+  background: radial-gradient(circle at top, var(--accent2), transparent 60%), var(--bg);
+}
+main{
+  min-height:100svh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:24px;
+}
+.wrap{
+  max-width:920px;
+  width:100%;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:900;
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--accent2);
+  color:#a13b6c;
+}
+.pill:hover{ transform: translateY(-1px); }
+
+.hero{
+  background:var(--card);
+  border-radius:28px;
+  padding:20px 18px;
+  box-shadow:0 18px 40px rgba(255,122,182,.25);
+  margin-bottom:14px;
+}
+.hero h1{
+  margin:0;
+  font-size:26px;
+  font-weight:900;
+  text-align:center;
+}
+.hero p{
+  margin:10px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:12px;
+}
+@media (min-width:820px){
+  .grid{ grid-template-columns: 1fr 1fr; }
+}
+
+.card{
+  background:var(--card);
+  border-radius:28px;
+  padding:16px 16px;
+  box-shadow:0 18px 40px rgba(255,122,182,.18);
+  border:1px solid rgba(255,209,230,.7);
+}
+
+.person{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.avatar{
+  width:76px;
+  height:76px;
+  border-radius:22px;
+  background: linear-gradient(135deg, #ffe3f1, #fff);
+  border:1px solid var(--accent2);
+  flex:0 0 auto;
+  overflow:hidden;
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.name{
+  font-weight:900;
+  font-size:16px;
+  margin:0;
+}
+.role{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+.bio{
+  margin:10px 0 0;
+  font-size:13px;
+  line-height:1.8;
+  color:var(--text);
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.tag{
+  background:var(--rule);
+  border:1px solid var(--accent2);
+  color:#a13b6c;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.note{
+  margin-top:14px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+<main>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="pill" href="../index.html">← ホームへ</a>
+      <a class="pill" href="../rules/index.html">⚠️ 注意事項</a>
+    </div>
+
+    <div class="hero">
+      <h1>👤 キャスト紹介</h1>
+      <p>所属しているキャストちゃん一覧だよ～</p>
+    </div>
+
+    <div class="grid">
+      <!-- ===== ここから テンプレ =====
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/名前.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">名前</p>
+            <p class="role">メスガキ</p>
+            <p class="bio">
+              メスガキ
+            </p>
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      ===== ここまで テンプレ ===== -->
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/なのは778.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">なのは778</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              余裕のある笑みを浮かべながら、相手の反応を楽しむタイプ。<br>
+              煽りつつも自然に距離を縮め、会話の主導権を握っていく。
+            </p>
+
+            <p class="bio">
+              口では否定しながらも、態度や雰囲気が少しずつ変わっていくのが特徴。<br>
+              強気さの裏にある変化を見抜けるかどうかがポイント。
+            </p>
+
+            <p class="bio">
+              「べ、別に今の気にしてないし。……なに、その顔？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              じゃんけんに勝つと、いいことがあるかも…？
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#余裕</span>
+              <span class="tag">#煽り</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#遊び心</span>
+              <span class="tag">#じゃんけん</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/夜沙昏さくら.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">夜沙昏さくら</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              落ち着いた雰囲気で近くに寄り添いながら、会話の中で自然と主導権を握っていくタイプ。<br>
+              話しているうちに「立場の違い」を実感させられる、余裕たっぷりのメスガキ。
+            </p>
+
+            <p class="bio">
+              「ふふっ…私のお兄さんは、私の前だと何も隠せないんだね」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略方法はありません。会話の流れそのものを楽しんでください。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#攻めメスガキ</span>
+              <span class="tag">#強者</span>
+              <span class="tag">#見下し</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#攻略不能</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/朝乃 依時.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">朝乃 依時</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              元気に強がるけれど、実はちょっと押されるとすぐ動揺してしまうタイプ。<br>
+              口では煽ってくるのに、距離が近づくと反応が分かりやすく変わるのが特徴。
+            </p>
+
+            <p class="bio">
+              「ちょっと油断しただけだし！」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              落ち着いて距離を詰めていくと、意外な一面が見えてくるかも。
+            </p>
+
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#ｻﾞｺ</span>
+              <span class="tag">#口だけ</span>
+              <span class="tag">#虚勢</span>
+              <span class="tag">#びっくり弱い</span>
+              <span class="tag">#距離詰めると弱い</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/一夜まゃ.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">一夜まゃ</p>
+            <p class="role">メスガキ / クソガキ</p>
+
+            <p class="bio">
+              明るく元気で無邪気な雰囲気だけど、油断すると一気にペースを持っていかれるタイプ。<br>
+              反応を見逃さず、弱点を見つけると一気に距離を詰めてくる。
+            </p>
+
+            <p class="bio">
+              「あっ、今の反応見ちゃった。もう逃げられないよ？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              気を抜くと主導権を握られがち。会話の駆け引きを楽しみたい人向け。
+            </p>
+
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#元気系</span>
+              <span class="tag">#言葉強め</span>
+              <span class="tag">#ナチュラル強者</span>
+              <span class="tag">#ハンター</span>
+              <span class="tag">#攻略不能</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/漆原 莉々逢.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">漆原 莉々逢</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              メスガキらしい煽りを安定して楽しめる、王道タイプ。<br>
+              相手の反応を見ながら言葉を選び、じわじわと攻めてくる。
+            </p>
+
+            <p class="bio">
+              「ほら、顔に出てるよ？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              表情や反応を見られているので、自然体で会話するのがおすすめ。
+            </p>
+
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#王道</span>
+              <span class="tag">#煽り</span>
+              <span class="tag">#反応観察</span>
+              <span class="tag">#言葉責め</span>
+              <span class="tag">#安定型</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/KUMADA0316.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">KUMADA0316</p>
+            <p class="role">メスガキ / クソガキ</p>
+
+            <p class="bio">
+              明るいテンションで話しかけながら、相手の反応に合わせて空気を作っていくタイプ。<br>
+              会話が進むほど自然とその雰囲気に引き込まれ、気づけば主導権を握られている。
+            </p>
+
+            <p class="bio">
+              最初から流れを作ってくれるので、どう振る舞えばいいか迷わず楽しめる。
+            </p>
+
+            <p class="bio">
+              「え～？w 熊田のとこに来たの～？w」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特別なコツはありません。会話の流れに身を任せるのがおすすめです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#雰囲気作り</span>
+              <span class="tag">#引き込み上手</span>
+              <span class="tag">#主導タイプ</span>
+              <span class="tag">#安心して楽しめる</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/Semiro.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">Semiro</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              静かで落ち着いた雰囲気だけど、会話の中でしっかり相手の内側を見てくるタイプ。<br>
+              低めのテンションで話しながら、気づかないうちに心の奥を突いてくる。
+            </p>
+
+            <p class="bio">
+              距離感は自然で、無理に詰めてこない分、言葉の一つひとつがじわっと効いてくる。
+            </p>
+
+            <p class="bio">
+              「……今の反応、思ったより正直だね？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。無理に取り繕わず、自然に話すのがおすすめです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#静か</span>
+              <span class="tag">#観察型</span>
+              <span class="tag">#低めテンション</span>
+              <span class="tag">#じわじわ効く</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/Celestia.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">Celestia_S․F․</p>
+            <p class="role">メスガキ / サケカス</p>
+
+            <p class="bio">
+              静かでクールな雰囲気をまとい、少し高い位置から相手を見下ろすように接してくるタイプ。<br>
+              一定の距離を保ちながら、会話の端々で鋭い視点を差し込んでくる。
+            </p>
+
+            <p class="bio">
+              感情を大きく動かすことは少ないけれど、淡々とした皮肉や的確な言葉選びで、
+              少しでも弱みを見せると一気に言葉で攻めてくる。
+            </p>
+
+            <p class="bio">
+              「……なるほど。そう考えるんだ？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。落ち着いた会話を楽しむのがおすすめです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#クール</span>
+              <span class="tag">#見下し系</span>
+              <span class="tag">#知的</span>
+              <span class="tag">#皮肉</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/ちーぬちゃん.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">ちーぬちゃん</p>
+            <p class="role">メスガキ / クソガキ / エロガキ</p>
+
+            <p class="bio">
+              元気いっぱいで距離感も近め。<br>
+              会話の流れとは関係なく、思わずドキッとするような話題を突然投げてくることも。
+            </p>
+
+            <p class="bio">
+              本人に悪気はなく、むしろ自覚なし。<br>
+              その無邪気さとテンポに振り回されるのが、この子の魅力。
+            </p>
+
+            <p class="bio">
+              「え？今の普通じゃない？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              意外と素直な一面あり。ノリよく返すと、距離が一気に縮まるかも。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#クソガキ</span>
+              <span class="tag">#エロガキ</span>
+              <span class="tag">#元気</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#天然</span>
+              <span class="tag">#チョロい</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/天河サレナ.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">天河サレナ</p>
+            <p class="role">メスガキ / エロガキ</p>
+
+            <p class="bio">
+              明るくて話しやすく、会話の流れを自然に作ってくれるタイプ。<br>
+              余裕のある笑顔で場を引っ張りながら、楽しい空気を保ってくれる。
+            </p>
+
+            <p class="bio">
+              会話しながら少しずつ距離が近づき、落ち着いたリアクションで安心感もあるのが特徴。
+            </p>
+
+            <p class="bio">
+              「ふふ、そんなに緊張しなくて大丈夫だよ？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。リラックスして会話を楽しむのがおすすめです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#エロガキ</span>
+              <span class="tag">#大人っぽい</span>
+              <span class="tag">#話しやすい</span>
+              <span class="tag">#安心感</span>
+              <span class="tag">#余裕</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/ばつしるし.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">ばつしるし</p>
+            <p class="role">メスガキ / クソガキ</p>
+
+            <p class="bio">
+              ちょっと不思議な雰囲気で、からかい半分のいたずらを仕掛けてくるタイプ。<br>
+              距離は保ちながらも、言葉だけでちょっかいを出して反応を楽しんでいる。
+            </p>
+
+            <p class="bio">
+              さりげない意地悪や煽りに、思わず反応してしまう人も多いかも。
+            </p>
+
+            <p class="bio">
+              「あれ〜？今の反応、見ちゃったんだけど？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。いたずらに付き合うつもりで楽しむのがおすすめです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#クソガキ</span>
+              <span class="tag">#不思議系</span>
+              <span class="tag">#いたずら好き</span>
+              <span class="tag">#煽り</span>
+              <span class="tag">#反応を見る</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!--
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/Noir_LUX.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">Noir_LUX</p><p class="role">メスガキ</p><p class="bio">メスガキ</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#メスガキ</span></div></div>
+        </div>
+      </div>
+-->
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/ひよこぴよぴよ.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">ひよこぴよぴよ</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              元気いっぱいで距離感も近く、いたずら好きなタイプ。<br>
+              ただし強がっているだけで、実はかなり打たれ弱い。
+            </p>
+
+            <p class="bio">
+              ちょっと突かれるとびっくりして動揺し、そのまま固まってしまうことも。<br>
+              否定はするけれど、反応はとても分かりやすい。
+            </p>
+
+            <p class="bio">
+              「ち、ちがうし！ ひよこは最強だが？！」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              少し強めに出ると、一気に立場が逆転するかもしれません。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#元気</span>
+              <span class="tag">#いたずら好き</span>
+              <span class="tag">#弱い</span>
+              <span class="tag">#びっくり弱点</span>
+              <span class="tag">#距離近</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/まこちゃ.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">まこちゃ</p>
+            <p class="role">エロガキ</p>
+
+            <p class="bio">
+              自信満々で距離感も近め。<br>
+              分かっていて、わざと人をドキッとさせるような仕草やポーズを取ってくるタイプ。
+            </p>
+
+            <p class="bio">
+              からかうような態度と余裕のある表情で、相手の反応を楽しんでいることも多い。
+            </p>
+
+            <p class="bio">
+              「え〜？そんな顔すると思わなかったんだけど？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。流れに身を任せて、やり取りそのものを楽しんでください。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#エロガキ</span>
+              <span class="tag">#自信満々</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#からかい上手</span>
+              <span class="tag">#ドキッと系</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/松本莉奈.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">松本莉奈</p>
+            <p class="role">メスガキ / クソガキ</p>
+
+            <p class="bio">
+              思ったことをそのまま口にする、良くも悪くも正直すぎるタイプ。<br>
+              すぐ調子に乗ったり、すぐムキになったりと感情が分かりやすい。
+            </p>
+
+            <p class="bio">
+              距離は少しあるものの、言葉はやたらと近く、ノリで煽ってくることも多い。<br>
+              ただ深く考えているわけではなく、勢い任せなところが目立つ。
+            </p>
+
+            <p class="bio">
+              「べ、別に今の図星じゃないし！」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              思ったことをそのまま言うタイプなので、軽く言葉を返すだけで反応が出やすい。<br>
+              調子に乗っているところを落ち着いて指摘すると、一気に勢いが落ちることも。<br>
+              図星を突かれると弱い。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#クソガキ</span>
+              <span class="tag">#正直</span>
+              <span class="tag">#感情豊か</span>
+              <span class="tag">#ノリ重視</span>
+              <span class="tag">#ムキになりがち</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/みらくるみらい.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">みらくるみらい</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              明るくテンポよく話しかけてくる、オーソドックスで分かりやすいタイプ。<br>
+              最初から距離感も近く、軽快な煽りで場を盛り上げてくれる。
+            </p>
+
+            <p class="bio">
+              元気いっぱいに見えるけれど、意外と照れやすく、反応が素直に出る一面も。
+            </p>
+
+            <p class="bio">
+              「え～、お兄さん私より年上のくせにそんな事もできないの～？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              軽くツンツンするような距離の詰め方に弱め。不意な行動を取るとびっくりしちゃう。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#元気</span>
+              <span class="tag">#テンポ良し</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#照れやすい</span>
+              <span class="tag">#王道</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/苺月 しえら.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">苺月 しえら</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              無邪気で距離感も近く、最初から素直に甘えてくるタイプ。<br>
+              明るい声と柔らかい雰囲気で、自然と距離が縮まっていく。
+            </p>
+
+            <p class="bio">
+              からかったり主導したりするよりも、自分から寄ってきて甘えるのが中心。<br>
+              つい構ってあげたくなる空気感が特徴。
+            </p>
+
+            <p class="bio">
+              「えへへ、そばにいてもいい？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              甘やかすと大いに甘えます。
+            </p>
+
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#甘々</span>
+              <span class="tag">#距離近</span>
+              <span class="tag">#無邪気</span>
+              <span class="tag">#癒し系</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/Melty candy.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">Melty candy</p>
+            <p class="role">メスガキ / クソガキ</p>
+
+            <p class="bio">
+              ずっとハイテンションで動き回る、元気いっぱいのガキンチョタイプ。<br>
+              いたずらも多く、じっとしている時間はほとんどない。
+            </p>
+
+            <p class="bio">
+              ちょろちょろ動きながら距離を詰めてきて、反応があるとさらにテンションが上がる。<br>
+              少しでも有利になると、すぐドヤ顔になるのも特徴。
+            </p>
+
+            <p class="bio">
+              「えっ、今の見てました！？ じゃあ次いきますよ、次っ！」
+            </p>
+
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              ノリに付き合うと楽しいです。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#クソガキ</span>
+              <span class="tag">#ハイテンション</span>
+              <span class="tag">#いたずら好き</span>
+              <span class="tag">#ガキンチョ</span>
+              <span class="tag">#ドヤりがち</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/-もか-.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">-もか-</p>
+            <p class="role">メスガキ</p>
+
+            <p class="bio">
+              落ち着いた雰囲気で、静かに会話を進めていくオーソドックスなタイプ。<br>
+              大人しめに見えるけれど、時々さらっとからかってくるのが特徴。
+            </p>
+
+            <p class="bio">
+              会話の流れに合わせて自然に距離が近づき、反応があるとさらに落ち着いた調子で詰めてくる。
+            </p>
+
+            <p class="bio">
+              「……今の、ちょっと反応あったでしょ？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。自然体で返すと、会話の深みを楽しめます。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#メスガキ</span>
+              <span class="tag">#オーソドックス</span>
+              <span class="tag">#落ち着き</span>
+              <span class="tag">#静かなからかい</span>
+              <span class="tag">#距離感上手</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+<!--
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/ラコ シンジゲート.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">ラコ シンジゲート</p><p class="role">メスガキ</p><p class="bio">鬼が出るか蛇が出るか、制御不能の天災メスガキ<br>「来ちゃったんだね…。ようこそ、私の領域ｰお部屋ｰへ。ここがあなたの墓場よ。」</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#クソガキ</span><span class="tag">#闇鍋</span><span class="tag">#生還困難</span><span class="tag">#ジェットコースター</span></div></div>
+        </div>
+      </div>
+    -->
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/Ylvaeira.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">Ylvaeira</p><p class="role">メスガキ / クソガキ / エロガキ</p><p class="bio">鬼が出るか蛇が出るか、制御不能の天災メスガキ<br>「来ちゃったんだね…。ようこそ、私の領域ｰお部屋ｰへ。ここがあなたの墓場よ。」</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#クソガキ</span><span class="tag">#生還困難</span><span class="tag">#闇鍋</span><span class="tag">#ジェットコースター</span></div></div>
+        </div>
+      </div>
+    <!--
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/こまりkomari.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">こまり／komari</p><p class="role">メスガキ</p><p class="bio">メスガキ</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#メスガキ</span></div></div>
+        </div>
+      </div>
+    -->
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/座敷童。.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">座敷童。</p><p class="role">メスガキ / エロガキ</p><p class="bio">おうちめすがきに住まう妖。人を誘い、堕落させるが耐える人間には幸運を。<br>「あなたはﾆﾝｹﾞﾝ？……それとも、ｵﾓﾁｬ？」</p><p class="bio"><strong>攻略のヒント</strong><br>外界の事を教えてあげる。</p><div class="tags"><span class="tag">#メスガキ</span><span class="tag">#エロガキ</span><span class="tag">#年上ガキ</span><span class="tag">#誘惑</span></div></div>
+        </div>
+      </div>
+    <!--
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/ShamaNehoシャマネオ.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">ShamaNeho＃シャマネオ</p><p class="role">メスガキ</p><p class="bio">メスガキ</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#メスガキ</span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/ベルアリア.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">ベルアリア</p><p class="role">メスガキ</p><p class="bio">メスガキ</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#メスガキ</span></div></div>
+        </div>
+      </div>
+    -->
+      <div class="card">
+        <div class="person">
+          <div class="avatar">
+            <img src="/cast/cast-img/みゃあです.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <p class="name">みゃあです</p>
+            <p class="role">クソガキ</p>
+
+            <p class="bio">
+              小柄ながらも態度は大きめ。すぐにマウントを取りたがる生意気タイプ。<br>
+              ちょこちょこ動きながら、言葉で挑発してくるのが特徴。
+            </p>
+
+            <p class="bio">
+              距離は少し保ちながらも、気づけば近くにいる。<br>
+              反応があるとさらに調子に乗り、勝った気分で畳みかけてくる。
+            </p>
+
+            <p class="bio">
+              「え〜？ それで本気なの？ みゃあのほうが上じゃん？」
+            </p>
+
+            <p class="bio">
+              <strong>攻略のヒント</strong><br>
+              特定の攻略はありません。余裕を見せると面白い反応が返ってくることも。
+            </p>
+
+            <div class="tags">
+              <span class="tag">#クソガキ</span>
+              <span class="tag">#生意気</span>
+              <span class="tag">#マウント</span>
+              <span class="tag">#ちびっこ感</span>
+              <span class="tag">#挑発</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/双葉むう.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">双葉むう</p><p class="role">メスガキ / クソガキ</p><p class="bio">私ざこには強いけど大丈夫…？<br>お兄ちゃん達み〜んなざこざこだから、負けないんだよねぇ♡</p><p class="bio"><strong>攻略のヒント</strong><br>押しに弱い為、攻撃に耐えれたら勝てます。耐えられるかな…？</p><div class="tags"><span class="tag">#メスガキ</span><span class="tag">#クソザコ</span><span class="tag">#初心者に優しいメスガキ</span></div></div>
+        </div>
+      </div>
+
+    <!--
+      <div class="card">
+        <div class="person">
+          <div class="avatar"><img src="/cast/cast-img/-るあ-.png" alt="" onerror="this.style.display='none'"></div>
+          <div><p class="name">-るあ-</p><p class="role">メスガキ</p><p class="bio">メスガキ</p><p class="bio"><strong>攻略のヒント</strong><br>なし</p><div class="tags"><span class="tag">#メスガキ</span></div></div>
+        </div>
+      </div>
+
+    -->
+
+      
+
+    </div>
+
+    <div class="note">
+      ※キャストは当日ランダムでのご案内となります。指名はできません。<br>
+      ※キャスト・内容は予告なく変更になる場合があります。
+    </div>
+  </div>
+</main>
+</body>
+</html>

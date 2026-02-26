@@ -1,0 +1,847 @@
+<!-- ===== PART 1 / 3 ===== -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>なのはのサイト</title>
+  <meta name="description" content="なのはについてのプロフィール" />
+
+  <!-- pixel-ish JP friendly font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* page bg (pink unified) */
+      --page1:#fff7fb;
+      --page2:#ffeaf4;
+      --page3:#ffe2f1;
+
+      /* window */
+      --win: rgba(255, 245, 250, .86);
+      --border: rgba(255, 160, 210, .75);
+      --borderSoft: rgba(255, 160, 210, .30);
+
+      /* text */
+      --text: #512035;
+      --muted:#8a4f6b;
+
+      --shadow: 0 20px 60px rgba(236,72,153,.18);
+      --shadow2: 0 10px 22px rgba(236,72,153,.14);
+
+      --mono: "DotGothic16", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --r: 18px;
+
+      --hl1: rgba(255, 210, 235, .55);
+      --hl2: rgba(255, 170, 215, .45);
+      --hl3: rgba(255, 255, 255, .55);
+
+      --prompt: "nanoha@profile:~$ ";
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 18% 12%, rgba(236,72,153,.12), transparent 60%),
+        radial-gradient(1000px 650px at 85% 22%, rgba(255,182,217,.16), transparent 60%),
+        radial-gradient(1100px 750px at 45% 92%, rgba(255,220,240,.18), transparent 60%),
+        linear-gradient(180deg, var(--page1), var(--page2) 55%, var(--page3));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none;}
+
+    .wrap{
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 16px 80px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 280px;
+    }
+    .mark{
+      width:46px; height:46px;
+      border-radius: 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--borderSoft);
+      box-shadow: var(--shadow2);
+      flex: 0 0 auto;
+    }
+    .mark img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .brand h1{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:.06em;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color: rgba(81,32,53,.60);
+      font-size: 12px;
+    }
+
+    .rightMeta{
+      text-align:right;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(81,32,53,.55);
+      line-height: 1.55;
+      user-select:none;
+    }
+    @media (max-width: 900px){
+      .rightMeta{text-align:left;}
+    }
+
+    /* layout */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+      margin-top: 10px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .stack{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .win{
+      background: var(--win);
+      border: 2px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 210px;
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .win::after{
+      content:"";
+      position:absolute; inset:0;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,.10) 0px,
+        rgba(255,255,255,0) 2px,
+        rgba(255,255,255,0) 7px
+      );
+      opacity:.12;
+      pointer-events:none;
+      mix-blend-mode: overlay;
+    }
+
+    .top{
+      position:relative;
+      z-index:1;
+      padding: 12px 14px;
+      background:
+        linear-gradient(180deg, var(--hl3), rgba(255,255,255,.10)),
+        linear-gradient(90deg, var(--hl1), var(--hl2));
+      border-bottom: 1px solid rgba(255, 140, 200, .55);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(81, 32, 53, .92);
+      letter-spacing:.08em;
+      text-transform: lowercase;
+    }
+
+    .dots{display:flex; gap:8px; opacity:.95;}
+    .dot{
+      width:12px; height:12px;
+      border-radius: 999px;
+      border: 1px solid rgba(81, 32, 53, .20);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),
+        0 2px 6px rgba(236,72,153,.10);
+      background: rgba(255,255,255,.55);
+    }
+    .dots .dot:nth-child(1){ background:#ff8fc4; }
+    .dots .dot:nth-child(2){ background:#ffb3d9; }
+    .dots .dot:nth-child(3){ background:#ffd6ec; }
+
+    .hint{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(81, 32, 53, .72);
+    }
+
+    .btn{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255, 140, 200, .55);
+      color: rgba(81,32,53,.90);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: .14s ease;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 10px 18px rgba(236,72,153,.12);
+    }
+
+    .screen{
+      position:relative;
+      z-index:1;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 14px 16px 18px;
+      overflow:hidden;
+      font-family: var(--mono);
+      background:
+        radial-gradient(700px 240px at 20% 0%, rgba(255,170,215,.32), transparent 60%),
+        radial-gradient(700px 240px at 85% 10%, rgba(255,210,235,.34), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    }
+
+    .line{
+      white-space: pre-wrap;
+      transform: translateY(-10px);
+      opacity: 0;
+      will-change: transform, opacity;
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+      line-height: 1.95;
+      font-size: 14px;
+      letter-spacing: .03em;
+    }
+    .line.show{
+      opacity: 1;
+      transform: translateY(0px);
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .dim{color: rgba(81,32,53,.58);}
+    .cmd{color: rgba(81,32,53,.92);}
+    .ok{color: rgba(81,32,53,.80);}
+
+    .linkLine a{
+      color: rgba(81,32,53,.92);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 120, 190, .55);
+      text-underline-offset: 3px;
+      word-break: break-all;
+    }
+    .linkLine a:hover{
+      text-decoration-color: rgba(255, 120, 190, .90);
+    }
+
+    .aside{
+      position: sticky;
+      top: 16px;
+    }
+    @media (max-width: 980px){
+      .aside{ position: static; }
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 14px 6px 0;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:10px;
+      border-top: 1px solid rgba(81,32,53,.14);
+      color: rgba(81,32,53,.55);
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    /* ===== intro overlay (soft) ===== */
+    .boot{
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(900px 600px at 30% 25%, rgba(255,170,215,.22), transparent 60%),
+        radial-gradient(900px 600px at 70% 35%, rgba(255,210,235,.20), transparent 62%),
+        radial-gradient(900px 650px at 50% 80%, rgba(255,240,250,.22), transparent 62%),
+        linear-gradient(180deg, #fff3f9, #ffe3f1);
+      color: rgba(81,32,53,.95);
+      font-family: var(--mono);
+    }
+    .bootInner{
+      width:min(960px, 92vw);
+      padding: 18px;
+    }
+    .bootTitle{
+      font-size: 14px;
+      letter-spacing:.08em;
+      text-transform: lowercase;
+      opacity:.92;
+      margin: 0 0 10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      user-select:none;
+    }
+    .bootBadge{
+      border:1px solid rgba(255, 140, 200, .55);
+      background: rgba(255,255,255,.65);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .bootPanel{
+      border: 2px solid rgba(255, 160, 210, .75);
+      border-radius: 18px;
+      overflow:hidden;
+      box-shadow: 0 22px 70px rgba(236,72,153,.18);
+      background: rgba(255,245,250,.86);
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+    .bootPanel::after{
+      content:"";
+      position:absolute; inset:0;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,.12) 0px,
+        rgba(255,255,255,0) 2px,
+        rgba(255,255,255,0) 7px
+      );
+      opacity:.12;
+      pointer-events:none;
+      mix-blend-mode: overlay;
+    }
+    .bootTop{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 140, 200, .45);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:relative;
+      z-index:1;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.18)),
+        linear-gradient(90deg, rgba(255,210,235,.55), rgba(255,170,215,.45));
+    }
+    .bootTop .left{
+      display:flex; gap:10px; align-items:center;
+      font-size: 12px;
+      letter-spacing:.06em;
+      text-transform: lowercase;
+      color: rgba(81,32,53,.92);
+    }
+    .bootTop .right{
+      color: rgba(81,32,53,.65);
+      font-size: 12px;
+    }
+    .bootScreen{
+      padding: 12px 14px 16px;
+      min-height: 280px;
+      position:relative;
+      z-index:1;
+      overflow:hidden;
+      background:
+        radial-gradient(700px 240px at 20% 0%, rgba(255,170,215,.25), transparent 60%),
+        radial-gradient(700px 240px at 85% 10%, rgba(255,210,235,.28), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    }
+
+    .bootSkip{
+      position:absolute;
+      top:10px;
+      right:12px;
+      z-index:5;
+      padding:6px 10px;
+      font-family: var(--mono);
+      font-size:12px;
+      border-radius:999px;
+      border:1px solid rgba(255, 140, 200, .55);
+      background: rgba(255,255,255,.65);
+      color: rgba(81,32,53,.90);
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .bootSkip:hover{
+      background: rgba(255,255,255,.80);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(236,72,153,.12);
+    }
+
+    .boot.hidden{
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .45s ease;
+    }
+  </style>
+
+  <link rel="icon" href="/favicon.png" type="image/png">
+</head>
+<!-- ===== PART 2 / 3 ===== -->
+<body>
+  <!-- soft intro overlay -->
+  <div class="boot" id="bootOverlay" aria-label="intro animation">
+    <div class="bootInner">
+      <div class="bootTitle">
+        <span class="bootBadge">nanoha profile</span>
+        <span class="dim">loading</span>
+      </div>
+
+      <div class="bootPanel">
+        <button class="bootSkip" id="bootSkip">プロフィールへ</button>
+
+        <div class="bootTop">
+          <div class="left">
+            <div class="dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span>intro</span>
+          </div>
+          <div class="right" id="bootClock">--:--:--</div>
+        </div>
+
+        <div class="bootScreen" id="bootScreen"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">
+          <img src="Resources/nanoha.png" alt="なのはのアバター" />
+        </div>
+        <div>
+          <h1>なのは</h1>
+          <p>つくることで落ち着く人</p>
+        </div>
+      </div>
+
+      <div class="rightMeta">
+        <div id="clock">--:--:--</div>
+        <div>pink console profile</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="stack">
+
+        <!-- identity -->
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>identity</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('identity')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-identity"></div>
+        </section>
+
+        <!-- about -->
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>about</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('about')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-about"></div>
+        </section>
+
+        <!-- profile -->
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>profile</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('profile')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-profile"></div>
+        </section>
+
+        <!-- projects -->
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>projects</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('projects')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-projects"></div>
+        </section>
+
+        <!-- note -->
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>note</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('note')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-note"></div>
+        </section>
+
+      </div>
+
+      <!-- aside -->
+      <aside class="aside">
+        <section class="win">
+          <div class="top">
+            <div class="title">
+              <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span>links</span>
+            </div>
+            <div class="hint">
+              <button class="btn" onclick="restart('links')">replay</button>
+            </div>
+          </div>
+          <div class="screen" id="screen-links"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <div>nanoha profile</div>
+      <div>© <span id="year"></span> nanoha</div>
+    </footer>
+  </div>
+    <script>
+    // ===== clocks =====
+    const clockEl = document.getElementById("clock");
+    const bootClockEl = document.getElementById("bootClock");
+    function pad(n){ return String(n).padStart(2,"0"); }
+    function tick(){
+      const d = new Date();
+      const s = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      if (clockEl) clockEl.textContent = s;
+      if (bootClockEl) bootClockEl.textContent = s;
+    }
+    tick(); setInterval(tick, 1000);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ===== links =====
+    const LINKS = {
+      github: "https://github.com/nanoha778",
+      x: "https://x.com/nnh_778_65536",
+      booth: "https://nanohacrafter.booth.pm/",
+      event: "https://x.com/msgk_ouchi"
+    };
+
+    // ===== stream engine (supports: string / {html} / {cmd, out, cls}) =====
+    function createStreamer(screenEl, opts){
+      const maxLines = opts.maxLines ?? 14;
+      const baseDelay = opts.baseDelay ?? 22;
+      const lineDelay = opts.lineDelay ?? 130;
+      const jitter = opts.jitter ?? 110;
+      const prompt = opts.prompt ?? "nanoha@profile:~$ ";
+
+      function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+      function pushLine(extraClass){
+        while (screenEl.children.length >= maxLines){
+          screenEl.removeChild(screenEl.firstElementChild);
+        }
+        const p = document.createElement("div");
+        p.className = "line";
+        if (extraClass) p.classList.add(extraClass);
+        screenEl.appendChild(p);
+        requestAnimationFrame(()=>p.classList.add("show"));
+        return p;
+      }
+
+      async function typeText(el, text){
+        let out = "";
+        const s = String(text);
+        for (const ch of s){
+          out += ch;
+          el.textContent = out;
+          await sleep(baseDelay + Math.random()*18);
+        }
+      }
+
+      async function typeLine(p, text){
+        await typeText(p, text);
+        await sleep(lineDelay + Math.random()*jitter);
+      }
+
+      async function playStep(step){
+        // html line
+        if (typeof step === "object" && step && step.html){
+          const p = pushLine("linkLine");
+          p.innerHTML = step.html;
+          await sleep(lineDelay + Math.random()*jitter);
+          return;
+        }
+
+        // command step
+        if (typeof step === "object" && step && step.cmd){
+          const p = pushLine(step.cls ?? "cmd");
+          await typeText(p, prompt + step.cmd);
+          await sleep(90 + Math.random()*120);
+
+          if (Array.isArray(step.out)){
+            for (const o of step.out){
+              if (typeof o === "object" && o && o.html){
+                const ol = pushLine("linkLine");
+                ol.innerHTML = o.html;
+                await sleep(lineDelay + Math.random()*jitter);
+              } else {
+                const ol = pushLine(step.outCls ?? "dim");
+                await typeLine(ol, o);
+              }
+            }
+          }
+          await sleep(lineDelay + Math.random()*jitter);
+          return;
+        }
+
+        // normal string line
+        const p = pushLine(step?.cls);
+        await typeLine(p, step);
+      }
+
+      return async function play(steps){
+        for (const step of steps){
+          await playStep(step);
+        }
+      };
+    }
+
+    // ===== intro overlay =====
+    const bootOverlay = document.getElementById("bootOverlay");
+    const bootScreen = document.getElementById("bootScreen");
+
+    const bootStreamer = createStreamer(bootScreen, {
+      maxLines: 18,
+      baseDelay: 10,
+      lineDelay: 95,
+      jitter: 120,
+      prompt: "nanoha@profile:~$ "
+    });
+
+    const BOOT = [
+      { cmd: "hello", out: ["なのはのプロフィールを表示します"] },
+      { cmd: "check --ui", out: ["theme: pink", "font: DotGothic16", "layout: ready"] },
+      { cmd: "load --sections", out: ["identity", "about", "profile", "projects", "note", "links"] },
+      { cmd: "start", out: ["ok"] }
+    ];
+
+    let bootSkipped = false;
+    function hideBoot(){
+      bootOverlay.classList.add("hidden");
+      setTimeout(()=>{ bootOverlay.style.display = "none"; }, 500);
+    }
+    function skipBoot(){
+      bootSkipped = true;
+      hideBoot();
+      startAll();
+    }
+    document.getElementById("bootSkip").addEventListener("click", skipBoot);
+
+    // ===== page content scripts =====
+    const L = {
+      identity: [
+        { cmd: "whoami", out: ["nanoha"] },
+        { cmd: "cat profile.txt", out: [
+          "なのは",
+          "つくることで落ち着く人",
+          "派手さより、ちゃんと回ること",
+          "考えを整理して、形にするのが好き",
+          "できた瞬間の達成感がごほうび"
+        ] }
+      ],
+
+      about: [
+        { cmd: "about --me", out: [
+          "曖昧な状態を、言葉にして整える",
+          "不安は設計で小さくするタイプ",
+          "一人で静かに作る時間が落ち着く",
+          "手作業でも、AIと一緒でも、完成の喜びは変わらない",
+          "直す前提の構造がいちばん強いと思っている"
+        ] }
+      ],
+
+      profile: [
+        { cmd: "traits --list", out: [
+          "暇があると、何か作ってしまう",
+          "集中すると止まらない",
+          "止まると少し落ち着かない",
+          "慎重だけど、勝てるときは踏み込む",
+          "内側で反省会をよくしている",
+          "見栄より実質",
+          "自由より安定",
+          "やさしくしたいけど、やり方は不器用かもしれない"
+        ] }
+      ],
+
+      projects: [
+        { cmd: "ls /projects", out: [
+          "VRChat: 体験設計と運用の仕組みづくり",
+          "Web: プロフィール/イベント導線/更新の自動化",
+          "Bot: 出欠・投票・通知の連携",
+          "API: 生成・配信・表示のパイプライン",
+          "方針: 小さく作って、壊れにくく整える"
+        ] }
+      ],
+
+      note: [
+        { cmd: "memo --recent", out: [
+          "完璧より、直せる構造",
+          "努力は静かに積む",
+          "人の負担が減る設計が好き",
+          "今日もなにかひとつ作れたらいい"
+        ] }
+      ],
+
+      links: [
+        { cmd: "open --links", out: [
+          { html: `GitHub : <a href="${LINKS.github}" target="_blank" rel="noreferrer">${LINKS.github}</a>` },
+          { html: `X      : <a href="${LINKS.x}" target="_blank" rel="noreferrer">${LINKS.x}</a>` },
+          { html: `Booth  : <a href="${LINKS.booth}" target="_blank" rel="noreferrer">${LINKS.booth}</a>` },
+          { html: `Event  : <a href="${LINKS.event}" target="_blank" rel="noreferrer">${LINKS.event}</a>` },
+          "—",
+          "相談のときは、現状を1枚にまとめるところから始めます",
+          "どこが手作業か、どこが壊れやすいか、どこを仕組みにできるか"
+        ] }
+      ]
+    };
+
+    // streamers
+    const streamers = {
+      identity: createStreamer(document.getElementById("screen-identity"), {maxLines: 12, baseDelay: 14, lineDelay: 105, jitter: 120, prompt: "nanoha@profile:~$ "}),
+      about:    createStreamer(document.getElementById("screen-about"),    {maxLines: 12, baseDelay: 13, lineDelay: 105, jitter: 120, prompt: "nanoha@profile:~$ "}),
+      profile:  createStreamer(document.getElementById("screen-profile"),  {maxLines: 14, baseDelay: 12, lineDelay: 110, jitter: 140, prompt: "nanoha@profile:~$ "}),
+      projects: createStreamer(document.getElementById("screen-projects"), {maxLines: 13, baseDelay: 12, lineDelay: 110, jitter: 140, prompt: "nanoha@profile:~$ "}),
+      note:     createStreamer(document.getElementById("screen-note"),     {maxLines: 12, baseDelay: 12, lineDelay: 105, jitter: 120, prompt: "nanoha@profile:~$ "}),
+      links:    createStreamer(document.getElementById("screen-links"),    {maxLines: 14, baseDelay: 10, lineDelay: 100, jitter: 130, prompt: "nanoha@profile:~$ "}),
+    };
+
+    function clearPanel(key){
+      const map = {
+        identity: "screen-identity",
+        about: "screen-about",
+        profile: "screen-profile",
+        projects: "screen-projects",
+        note: "screen-note",
+        links: "screen-links"
+      };
+      const el = document.getElementById(map[key]);
+      if (el) el.innerHTML = "";
+    }
+
+    function restart(key){
+      clearPanel(key);
+      streamers[key](L[key]);
+    }
+    window.restart = restart;
+
+    function startAll(){
+      streamers.identity(L.identity);
+      setTimeout(()=>streamers.links(L.links), 200);
+      setTimeout(()=>streamers.about(L.about), 340);
+      setTimeout(()=>streamers.profile(L.profile), 480);
+      setTimeout(()=>streamers.projects(L.projects), 660);
+      setTimeout(()=>streamers.note(L.note), 820);
+    }
+
+    async function bootThenStart(){
+      await bootStreamer(BOOT);
+      if (!bootSkipped){
+        hideBoot();
+        startAll();
+      }
+    }
+
+    if (document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", bootThenStart);
+    }else{
+      bootThenStart();
+    }
+  </script>
+</body>
+</html>
+<!-- ===== END ===== -->

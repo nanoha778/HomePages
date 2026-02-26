@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おうちめすがき</title>
+
+<style>
+:root{
+  --bg:#fff6fb;
+  --card:#ffffff;
+  --text:#4b2c3a;
+  --muted:#9b6b82;
+  --accent:#ff7ab6;
+  --accent2:#ffd1e6;
+  --rule:#fff0f7;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;
+  color:var(--text);
+  background: radial-gradient(circle at top, var(--accent2), transparent 60%), var(--bg);
+  overflow-x:hidden;
+}
+
+main{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+}
+
+/* ===== 背景画像（現行踏襲） ===== */
+.bg-images{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-img{
+  position:absolute;
+  width:320px;
+  max-width:56vw;
+  opacity:0.18;
+  filter: blur(0.6px) drop-shadow(0 16px 32px rgba(255,122,182,.25));
+  transform-origin:center;
+}
+.bg-img.img1{ top:120px; left:70px; transform: rotate(-10deg); }
+.bg-img.img2{ top:-120px; right:60px; transform: rotate(9deg); }
+.bg-img.img3{ bottom:0px; right:160px; transform: rotate(-6deg); }
+
+@media (max-width:520px){
+  .bg-img{ width:220px; opacity:0.14; }
+  .bg-img.img1{ top:80px; left:20px; }
+  .bg-img.img2{ top:360px; right:10px; }
+  .bg-img.img3{ bottom:260px; right:60px; }
+}
+
+/* ===== カード ===== */
+.card{
+  position:relative;
+  z-index:2;
+  background:var(--card);
+  border-radius:28px;
+  padding:22px 18px 26px;
+  max-width:460px;
+  width:100%;
+  box-shadow:0 18px 40px rgba(255,122,182,.25);
+}
+
+/* ===== ポスター（主役） ===== */
+.poster{
+  display:block;
+  width:100%;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 14px 32px rgba(255,122,182,.22);
+  cursor: zoom-in;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+}
+.poster img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.hint{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ===== 追加：ナビボタン ===== */
+.actions{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 14px;
+  border-radius:999px;
+  font-weight:900;
+  text-decoration:none;
+  border:1px solid transparent;
+  user-select:none;
+}
+.btn-primary{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 12px 28px rgba(255,122,182,.25);
+}
+.btn-ghost{
+  background: #fff;
+  border-color: #ffd1e6;
+  color:#a13b6c;
+}
+.btn:hover{ transform: translateY(-1px); }
+
+.mini{
+  margin-top:12px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ===== 参加フロー（元のkvをそのまま利用） ===== */
+.kv{
+  background:var(--rule);
+  border-radius:22px;
+  padding:14px 14px;
+  margin-top:14px;
+}
+.kv h2{
+  font-size:16px;
+  margin:0 0 10px;
+  text-align:center;
+}
+.kv .row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 4px;
+  border-bottom:1px dashed #f1c4da;
+  font-size:14px;
+}
+.kv .row:last-child{ border-bottom:0; }
+.kv .label{ color:var(--muted); white-space:nowrap; }
+.kv .value{ font-weight:800; text-align:right; }
+
+/* ===== アクセシビリティ/SEO用（表示しないけど残す） ===== */
+.sr-only{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+
+/* ===== ポスターモーダル（スクロール可能に修正） ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background: rgba(20, 8, 14, .55);
+  backdrop-filter: blur(4px);
+}
+.modal[aria-hidden="false"]{ display:flex; }
+
+/* ここが肝：中身を“スクロールコンテナ”にする */
+.modal-inner{
+  width:min(980px, 96vw);
+  max-height:92svh;
+  background:#fff;
+  border-radius:18px;
+  overflow:auto;              /* ←スクロールできる */
+  -webkit-overflow-scrolling: touch; /* ←iOSでも気持ちよく */
+  box-shadow:0 24px 80px rgba(0,0,0,.25);
+  position:relative;
+}
+
+/* 画像は幅100%でOK。縦が長ければ inner でスクロールする */
+.modal-inner img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* 閉じるボタンはスクロールしても見えるように固定 */
+.modal-close{
+  position:sticky;  /* ←inner内で“上に貼り付く” */
+  top:10px;
+  margin-left:auto;
+  margin-right:10px;
+  margin-top:10px;
+  border:0;
+  border-radius:999px;
+  padding:10px 12px;
+  font-weight:900;
+  background: rgba(255,255,255,.92);
+  cursor:pointer;
+  display:block;
+  z-index:1;
+}
+.modal-close:hover{ transform: translateY(-1px); }
+</style>
+</head>
+
+<body>
+<main>
+  <div class="bg-images" aria-hidden="true">
+    <img src="./1.png" class="bg-img img1" alt="">
+    <img src="./2.png" class="bg-img img2" alt="">
+    <img src="./3.png" class="bg-img img3" alt="">
+  </div>
+
+  <div class="card">
+
+    <!-- ポスター主役 -->
+    <a class="poster" href="#" id="openPoster" aria-label="ポスターを拡大表示">
+      <img src="./Poster.png" alt="おうちめすがき ポスター（毎週金曜 22:00〜 / VRChat 1on1）">
+    </a>
+    <div class="hint">※タップで拡大できます</div>
+
+    <!-- SEO/読み上げ用：ポスターの内容をテキストでも保持（表示はしない） -->
+    <div class="sr-only">
+      <h1>おうちめすがき</h1>
+      <p>VRChat 1on1 Event。毎週金曜 22:00〜23:00（JST）。1対1。15+。</p>
+      <p>めすがきちゃんのお家で遊ぼう！をテーマに、いたずらされちゃうかも！？なひとときを。というVRChatのイベントです。</p>
+    </div>
+
+    <!-- 残してほしい：参加の流れ（ざっくり） -->
+    <div class="kv">
+      <h2>🧭 参加の流れ（ざっくり）</h2>
+
+      <div class="row">
+        <div class="label">① 応募</div>
+        <div class="value">参加フォームを送信</div>
+      </div>
+
+      <div class="row">
+        <div class="label">② 抽選</div>
+        <div class="value">締切後、当選者へ連絡</div>
+      </div>
+
+      <div class="row">
+        <div class="label">③ 当日</div>
+        <div class="value">22:00になったらリクイン！</div>
+      </div>
+
+      <div class="row">
+        <div class="label">⚠ リクイン受付</div>
+        <div class="value">抽選当選者は 21:50 から受付開始</div>
+      </div>
+
+      <div class="row">
+        <div class="label">④ 開始</div>
+        <div class="value">1対1でいっぱい遊ぼう！</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://forms.gle/wAVZrMSKG7oiuqnj6" target="_blank" rel="noopener">
+        ▶ 参加フォームはこちら
+      </a>
+
+      <a class="btn btn-ghost" href="./rules/index.html">
+        ⚠️ 注意事項を読む
+      </a>
+
+      <a class="btn btn-ghost" href="./cast/index.html">
+        👤 キャスト紹介を見る
+      </a>
+
+      <a class="btn btn-ghost" href="https://x.com/msgk_ouchi" target="_blank" rel="noopener">
+        公式Xを見る
+      </a>
+    </div>
+
+    <div class="mini">
+      ※参加＝注意事項に同意したものとして扱います / 最新案内は当日の指示に従ってください
+    </div>
+  </div>
+
+  <!-- ポスター拡大モーダル（スクロールできる） -->
+  <div class="modal" id="posterModal" aria-hidden="true" role="dialog" aria-label="ポスター拡大表示">
+    <div class="modal-inner" role="document">
+      <button class="modal-close" id="closePoster" aria-label="閉じる">✕</button>
+      <img src="./Poster.png" alt="おうちめすがき ポスター（拡大）">
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const open = document.getElementById('openPoster');
+  const modal = document.getElementById('posterModal');
+  const close = document.getElementById('closePoster');
+
+  function openModal(e){
+    if (e) e.preventDefault();
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; // 背景スクロール止める
+  }
+  function closeModal(){
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  open.addEventListener('click', openModal);
+  close.addEventListener('click', closeModal);
+
+  // 背景クリックで閉じる（inner以外）
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // ESCで閉じる
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+      closeModal();
+    }
+  });
+})();
+</script>
+</body>
+</html>
